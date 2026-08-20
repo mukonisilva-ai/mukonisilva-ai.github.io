@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mukoni Silver — School Software, Built for Uganda</title>
+<meta name="description" content="Custom marks management, timetabling, and payment-tracking software for Ugandan secondary schools — built, tested, and supported by Mukoni Silver.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #16233F;
+    --cream: #F6F1E4;
+    --gold: #D9A84E;
+    --red: #C23B33;
+    --blue: #3B5BA5;
+    --charcoal: #262421;
+    --paper: #FCFAF3;
+    --line: rgba(22,35,63,.14);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--cream); color: var(--charcoal);
+    font-family: 'Inter', -apple-system, sans-serif; line-height: 1.55;
+  }
+  h1, h2, h3, .display { font-family: 'Zilla Slab', Georgia, serif; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Nav ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50; background: rgba(246,241,228,.92);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; max-width: 1080px; margin: 0 auto; }
+  .brand { font-family: 'Zilla Slab', serif; font-weight: 700; font-size: 1.25rem; color: var(--navy); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .brand .dot { width: 10px; height: 10px; background: var(--red); border-radius: 50%; display: inline-block; }
+  .nav-links { display: flex; gap: 28px; font-size: .92rem; font-weight: 500; }
+  .nav-links a { text-decoration: none; color: var(--navy); opacity: .8; margin-right: 28px; }
+  .nav-links a:last-child { margin-right: 0; }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--navy); color: var(--cream); padding: 9px 18px; border-radius: 3px;
+    text-decoration: none; font-size: .88rem; font-weight: 600;
+  }
+  .nav-mobile-only { display: none; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 72px 0 60px; }
+  .hero-grid { display: flex; gap: 56px; align-items: center; }
+  .hero-grid > div:first-child { flex: 1.05; }
+  .hero-grid > .slip { flex: .95; }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--red); font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .eyebrow::before { content: ''; width: 22px; height: 1.5px; background: var(--red); display: inline-block; }
+  .hero h1 { font-size: 2.7rem; line-height: 1.12; margin: 0 0 20px; color: var(--navy); font-weight: 700; }
+  .hero h1 em { font-style: normal; color: var(--red); }
+  .hero p.lede { font-size: 1.1rem; color: #4a463f; max-width: 46ch; margin: 0 0 30px; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 3px;
+    text-decoration: none; font-weight: 600; font-size: .95rem; border: 1.5px solid transparent; cursor: pointer;
+  }
+  .btn-primary { background: var(--red); color: var(--cream); }
+  .btn-primary:hover { background: #a52f28; }
+  .btn-ghost { border-color: var(--navy); color: var(--navy); }
+  .btn-ghost:hover { background: var(--navy); color: var(--cream); }
+
+  /* ---------- Signature: animated result slip ---------- */
+  .slip {
+    background: var(--paper); border: 1.5px solid var(--navy); border-radius: 4px; padding: 22px 24px;
+    box-shadow: 6px 6px 0 var(--gold); position: relative;
+  }
+  .slip::before {
+    content: 'MOCK RESULT SLIP'; position: absolute; top: 14px; right: -46px; transform: rotate(90deg);
+    font-family: 'IBM Plex Mono', monospace; font-size: .62rem; letter-spacing: .12em; color: var(--line);
+  }
+  .slip-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--navy); padding-bottom: 10px; margin-bottom: 12px; }
+  .slip-head .school { font-family: 'Zilla Slab', serif; font-weight: 700; color: var(--navy); font-size: 1.02rem; }
+  .slip-head .term { font-family: 'IBM Plex Mono', monospace; font-size: .72rem; color: #8a8578; }
+  .slip-row { display: grid; grid-template-columns: 1.4fr .6fr .5fr; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: .86rem; align-items: center; opacity: 0; transform: translateY(6px); animation: rowIn .5s ease forwards; }
+  .slip-row .grade { font-family: 'IBM Plex Mono', monospace; font-weight: 600; text-align: center; border-radius: 3px; padding: 2px 0; }
+  .grade-A { background: #e3f0e6; color: #1b6b3a; } .grade-B { background: #e6edf7; color: var(--blue); }
+  .slip-row:nth-child(2) { animation-delay: .15s; } .slip-row:nth-child(3) { animation-delay: .3s; }
+  .slip-row:nth-child(4) { animation-delay: .45s; } .slip-row:nth-child(5) { animation-delay: .6s; }
+  @keyframes rowIn { to { opacity: 1; transform: translateY(0); } }
+  .slip-stamp {
+    position: absolute; bottom: 14px; right: 20px; width: 84px; height: 84px; border: 3px solid var(--red);
+    border-radius: 50%; color: var(--red); display: flex; align-items: center; justify-content: center;
+    font-family: 'Zilla Slab', serif; font-weight: 700; font-size: .72rem; text-align: center; line-height: 1.15;
+    transform: rotate(-14deg) scale(0); opacity: 0; animation: stampIn .4s cubic-bezier(.34,1.56,.64,1) forwards; animation-delay: 1s;
+  }
+  @keyframes stampIn { to { transform: rotate(-14deg) scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .slip-row, .slip-stamp { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 76px 0; }
+  .section-head { max-width: 640px; margin-bottom: 44px; }
+  .section-head .eyebrow { margin-bottom: 10px; }
+  .section-head h2 { font-size: 2rem; color: var(--navy); margin: 0 0 12px; }
+  .section-head p { color: #5a564c; font-size: 1.02rem; margin: 0; }
+
+  /* Pain points */
+  .pain-strip { background: var(--navy); color: var(--cream); }
+  .pain-grid { display: flex; gap: 32px; }
+  .pain-grid > div { flex: 1; }
+  .pain-item .num { font-family: 'IBM Plex Mono', monospace; color: var(--gold); font-size: .82rem; margin-bottom: 10px; display: block; }
+  .pain-item h3 { font-size: 1.15rem; margin: 0 0 8px; color: var(--cream); font-weight: 600; }
+  .pain-item p { color: rgba(246,241,228,.72); font-size: .92rem; margin: 0; }
+
+  /* Services */
+  .services-grid { display: flex; flex-wrap: wrap; gap: 20px; }
+  .svc-card { flex: 1 1 calc(50% - 10px); min-width: 320px; }
+  .svc-card {
+    background: var(--paper); border: 1.5px solid var(--navy); border-radius: 4px; padding: 26px 26px 24px;
+    position: relative; transition: transform .15s ease;
+  }
+  .svc-card:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--gold); }
+  .svc-tab {
+    position: absolute; top: -11px; left: 22px; background: var(--gold); color: var(--navy); font-family: 'IBM Plex Mono', monospace;
+    font-size: .68rem; font-weight: 600; letter-spacing: .04em; padding: 3px 10px; border-radius: 2px;
+  }
+  .svc-card h3 { font-size: 1.2rem; color: var(--navy); margin: 10px 0 10px; }
+  .svc-card p { font-size: .92rem; color: #5a564c; margin: 0 0 14px; }
+  .svc-card ul { margin: 0; padding: 0; list-style: none; font-size: .86rem; color: var(--charcoal); }
+  .svc-card li { padding: 4px 0 4px 20px; position: relative; }
+  .svc-card li::before { content: '✓'; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
+
+  /* About */
+  .about-strip { background: var(--paper); border-top: 1.5px solid var(--navy); border-bottom: 1.5px solid var(--navy); }
+  .about-grid { display: flex; gap: 48px; align-items: flex-start; }
+  .about-grid > div:first-child { flex: 1.1; }
+  .about-grid > div:last-child { flex: .9; }
+  .about-name { font-size: 1.5rem; color: var(--navy); margin: 0 0 4px; }
+  .about-role { font-family: 'IBM Plex Mono', monospace; font-size: .82rem; color: var(--red); margin: 0 0 18px; }
+  .about-strip p.bio { font-size: 1rem; color: #4a463f; margin: 0 0 16px; }
+  .credential-card { background: var(--cream); border: 1.5px solid var(--navy); border-radius: 4px; padding: 4px 24px; }
+  .credential-row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+  .credential-row:last-child { border-bottom: none; }
+  .credential-row .label { font-family: 'IBM Plex Mono', monospace; font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; color: #8a8578; flex-shrink: 0; }
+  .credential-row .value { font-weight: 600; color: var(--navy); text-align: right; font-size: .92rem; }
+
+  /* Why us */
+  .why-strip { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .why-grid { display: flex; gap: 24px; }
+  .why-item { flex: 1; text-align: left; }
+  .why-item .mono-num { font-family: 'IBM Plex Mono', monospace; font-size: 1.6rem; color: var(--red); font-weight: 600; display: block; margin-bottom: 6px; }
+  .why-item h4 { font-size: .98rem; margin: 0 0 6px; color: var(--navy); }
+  .why-item p { font-size: .84rem; color: #6a665b; margin: 0; }
+
+  /* Process */
+  .process-list { border-top: 1.5px solid var(--navy); }
+  .process-row { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1.5px solid var(--navy); align-items: baseline; }
+  .process-row .step { font-family: 'IBM Plex Mono', monospace; color: var(--red); font-weight: 600; font-size: .95rem; }
+  .process-row h4 { margin: 0 0 4px; font-size: 1.08rem; color: var(--navy); }
+  .process-row p { margin: 0; color: #5a564c; font-size: .92rem; }
+
+  /* Contact */
+  .contact-strip { background: var(--navy); color: var(--cream); }
+  .contact-grid { display: flex; gap: 48px; align-items: center; }
+  .contact-grid > div { flex: 1; }
+  .contact-strip h2 { color: var(--cream); font-size: 2.1rem; margin: 0 0 14px; }
+  .contact-strip p { color: rgba(246,241,228,.75); font-size: 1.02rem; margin: 0 0 28px; max-width: 46ch; }
+  .contact-card { background: rgba(246,241,228,.06); border: 1px solid rgba(246,241,228,.18); border-radius: 4px; padding: 26px; }
+  .contact-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed rgba(246,241,228,.18); font-size: .92rem; }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-row .label { color: rgba(246,241,228,.55); font-family: 'IBM Plex Mono', monospace; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+  .contact-row .value { font-weight: 600; }
+  .contact-row a { text-decoration: none; color: var(--cream); }
+
+  footer { padding: 26px 0; text-align: center; font-size: .82rem; color: #8a8578; }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .hero-grid { flex-direction: column; }
+    .hero h1 { font-size: 2.1rem; }
+    .pain-grid, .why-grid, .contact-grid, .about-grid { flex-direction: column; }
+    .svc-card { flex: 1 1 100%; }
+    section { padding: 52px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a class="brand" href="#top"><span class="dot"></span>Mukoni Silver</a>
+    <div class="nav-links">
+      <a href="#services">Software</a>
+      <a href="#about">About</a>
+      <a href="#why">Why Me</a>
+      <a href="#process">How It Works</a>
+    </div>
+    <a class="nav-cta" href="#contact">Get in Touch</a>
+  </nav>
+</header>
+
+<div id="top"></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">School Software · Built in Uganda</div>
+      <h1>Marks, timetables, and payments — <em>sorted</em>, for your school.</h1>
+      <p class="lede">
+        I build and maintain practical software for Ugandan secondary schools: UCE/UACE marks
+        management with digital result slips, clash-free timetable generation, and holiday
+        coaching payment tracking. Tested against real school data, not guesswork.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#contact">Talk to me about your school →</a>
+        <a class="btn btn-ghost" href="#services">See what I've built</a>
+      </div>
+    </div>
+    <div class="slip" aria-hidden="true">
+      <div class="slip-head">
+        <span class="school">BUBUTU SECONDARY SCHOOL</span>
+        <span class="term mono">TERM 1 · 2026</span>
+      </div>
+      <div class="slip-row"><span>Mathematics</span><span class="grade grade-A">A</span><span class="mono">88%</span></div>
+      <div class="slip-row"><span>English</span><span class="grade grade-B">B</span><span class="mono">74%</span></div>
+      <div class="slip-row"><span>Biology</span><span class="grade grade-A">A</span><span class="mono">91%</span></div>
+      <div class="slip-row"><span>Geography</span><span class="grade grade-B">B</span><span class="mono">76%</span></div>
+      <div class="slip-stamp">MARKS<br>VERIFIED</div>
+    </div>
+  </div>
+</section>
+
+<section class="pain-strip">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="color:var(--gold);">The problem</div>
+      <h2 style="color:var(--cream);">End-of-term shouldn't be a scramble.</h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-item">
+        <span class="num">01</span>
+        <h3>Marks lost in exercise books</h3>
+        <p>Paper mark sheets get misplaced, smudged, or never make it into a final report card on time.</p>
+      </div>
+      <div class="pain-item">
+        <span class="num">02</span>
+        <h3>Timetable clashes</h3>
+        <p>A teacher double-booked, two classes in one room — built by hand, these mistakes slip through.</p>
+      </div>
+      <div class="pain-item">
+        <span class="num">03</span>
+        <h3>Teachers tied to one office PC</h3>
+        <p>Marking is done at home, on a phone, in the holidays — but entering it still means queueing for the computer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about-strip">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">Who's building this</div>
+      <h2 class="about-name display">Mukoni Silver</h2>
+      <p class="about-role">PHYSICS &amp; MATHEMATICS TEACHER · DIRECTOR OF STUDIES</p>
+      <p class="bio">
+        I'm not an outside vendor guessing at what schools need — I'm a Physics and Mathematics
+        teacher, and Director of Studies at Bubutu Secondary School. I live with the same
+        marks, timetables, and reporting deadlines every school faces, which is exactly why I
+        started building software to solve them.
+      </p>
+      <p class="bio">
+        Every system I build is shaped by actually running a school's academics day to day,
+        then tested against real student data before it's handed over — not designed from
+        the outside looking in.
+      </p>
+    </div>
+    <div class="credential-card">
+      <div class="credential-row"><span class="label">Current Role</span><span class="value">Director of Studies,<br>Bubutu Secondary School</span></div>
+      <div class="credential-row"><span class="label">Subjects Taught</span><span class="value">Physics &amp; Mathematics</span></div>
+      <div class="credential-row"><span class="label">M.Sc. Physics</span><span class="value">Busitema University</span></div>
+      <div class="credential-row"><span class="label">B.Sc. with Education</span><span class="value">Busitema University</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What I build</div>
+      <h2>Software already running in real schools.</h2>
+      <p>Each system below was built for a specific school's actual workflow, then hardened — every import, calculation, and printed slip is tested against real student data before it ships.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card">
+        <span class="svc-tab">MARKS SYSTEM</span>
+        <h3>UCE &amp; UACE Marks Management</h3>
+        <p>Full report card generation for O-Level and A-Level, matching UNEB's current grading rules exactly.</p>
+        <ul>
+          <li>Digital or printed marks entry slips</li>
+          <li>Remote entry — teachers log in from their phones</li>
+          <li>Bulk import from UNEB registration slips &amp; photo albums</li>
+          <li>One-click printable report cards, per class or per student</li>
+        </ul>
+      </div>
+      <div class="svc-card">
+        <span class="svc-tab">TIMETABLING</span>
+        <h3>Clash-Free Timetable Generator</h3>
+        <p>Generates a full school timetable automatically, respecting every teacher's availability.</p>
+        <ul>
+          <li>Guaranteed zero clashes — teacher, class, or room</li>
+          <li>Handles subject option groups (e.g. Kiswahili / Art running together)</li>
+          <li>Regenerate and improve a timetable in one click</li>
+          <li>Print by class, by teacher, or the whole school</li>
+        </ul>
+      </div>
+      <div class="svc-card">
+        <span class="svc-tab">PAYMENTS</span>
+        <h3>Coaching &amp; Fees Payment Tracker</h3>
+        <p>Tracks holiday coaching fees, food contributions, and spending — day scholars and boarders separately.</p>
+        <ul>
+          <li>Installment payments, with an always-current balance</li>
+          <li>Item purchases and teacher payments, itemised</li>
+          <li>Desktop and Android versions</li>
+          <li>Printable financial summary reports</li>
+        </ul>
+      </div>
+      <div class="svc-card">
+        <span class="svc-tab">MOCK EXAMS</span>
+        <h3>Multi-Centre Mock Exam Management</h3>
+        <p>Built for an exam body coordinating mocks across many schools at once, from one place.</p>
+        <ul>
+          <li>Manage every centre's candidates in one system</li>
+          <li>Import candidate photos and registration data directly</li>
+          <li>Result slips styled to match a real UNEB slip</li>
+          <li>Centre-by-centre results, printed in bulk</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="why-strip">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Why work with me</div>
+      <h2>Software that gets used, not shelved.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <span class="mono-num">01</span>
+        <h4>Built for UNEB, specifically</h4>
+        <p>Grading, subject papers, and result slips follow Uganda's actual curriculum, not a generic template.</p>
+      </div>
+      <div class="why-item">
+        <span class="mono-num">02</span>
+        <h4>Tested on real data</h4>
+        <p>Every import and calculation is verified against your school's real registration files before it ships.</p>
+      </div>
+      <div class="why-item">
+        <span class="mono-num">03</span>
+        <h4>Works from a phone</h4>
+        <p>Teachers can enter marks remotely, without needing to be at the school office computer.</p>
+      </div>
+      <div class="why-item">
+        <span class="mono-num">04</span>
+        <h4>I stick around after launch</h4>
+        <p>Bugs get fixed, features get added — this isn't a one-time handover.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How it works</div>
+      <h2>From a phone call to a working system.</h2>
+    </div>
+    <div class="process-list">
+      <div class="process-row">
+        <span class="step">01</span>
+        <div><h4>Tell me what your school needs</h4><p>Marks, timetabling, payments, or something specific to how your school runs — we talk it through first.</p></div>
+      </div>
+      <div class="process-row">
+        <span class="step">02</span>
+        <div><h4>I build and test it against your real data</h4><p>Your actual class lists, subjects, and past records — not a demo with made-up names.</p></div>
+      </div>
+      <div class="process-row">
+        <span class="step">03</span>
+        <div><h4>Your staff start using it</h4><p>Installed on your school computer, or online for remote access — whichever fits.</p></div>
+      </div>
+      <div class="process-row">
+        <span class="step">04</span>
+        <div><h4>Ongoing support</h4><p>New terms, new features, new problems — I keep it running.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-strip">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow" style="color:var(--gold);">Get in touch</div>
+      <h2>Let's talk about your school.</h2>
+      <p>Whether it's marks management, timetabling, or something your school needs that isn't listed here — reach out and tell me what you're working with.</p>
+      <a class="btn btn-primary" href="mailto:mukonisilva@gmail.com">Email Me →</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-row"><span class="label">Phone / WhatsApp</span><span class="value"><a href="https://wa.me/256783746263" target="_blank" rel="noopener">+256 783 746 263</a></span></div>
+      <div class="contact-row"><span class="label">Email</span><span class="value"><a href="mailto:mukonisilva@gmail.com">mukonisilva@gmail.com</a></span></div>
+      <div class="contact-row"><span class="label">Based in</span><span class="value">Mbale, Uganda</span></div>
+      <div class="contact-row"><span class="label">Response time</span><span class="value">Within 24 hours</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Mukoni Silver · School software for Uganda</div>
+</footer>
+
+</body>
+</html>
